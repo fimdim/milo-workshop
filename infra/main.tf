@@ -68,6 +68,11 @@ resource "azurerm_container_app" "this" {
         name  = "ASPNETCORE_ENVIRONMENT"
         value = "Production"
       }
+
+      env {
+        name  = "ASPNETCORE_FORWARDEDHEADERS_ENABLED"
+        value = "true"
+      }
     }
 
     min_replicas = 1

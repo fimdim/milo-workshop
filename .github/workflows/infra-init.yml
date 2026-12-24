@@ -3,6 +3,9 @@ name: infra-init
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 env:
   REPO_VARS_JSON: ${{ toJson(vars) }}
 
@@ -65,6 +68,8 @@ jobs:
               --sku Standard_LRS \
               --kind StorageV2 \
               --allow-blob-public-access false \
+              --allow-shared-key-access false \
+              --min-tls-version TLS1_2 \
               --output none
           else
             echo "Storage account '$STORAGE_ACCOUNT' already exists in resource group '$RESOURCE_GROUP'."
